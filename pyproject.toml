@@ -1,0 +1,29 @@
+[project]
+name = "reminder-bot"
+version = "0.1.0"
+description = "Telegram reminder bot with SQLite storage, FastAPI APIs, and Google Calendar sync."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "pydantic>=2.10.0",
+  "python-dotenv>=1.0.1",
+  "python-dateutil>=2.9.0",
+  "uvicorn>=0.34.0",
+]
+
+[project.scripts]
+reminder-api = "reminder_bot.main:run"
+reminder-cron = "reminder_bot.cron:main"
+reminder-cli = "reminder_bot.cli:main"
+reminder-railway-cron = "reminder_bot.railway_cron:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

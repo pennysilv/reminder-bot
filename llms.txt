@@ -1,0 +1,33 @@
+# Reminder Bot API
+
+This service accepts natural-language reminder requests and can create Telegram reminders and Google Calendar events.
+
+## Base capabilities
+
+- Create reminders from free-form text
+- Schedule one-hour-before notifications for dated reminders
+- Schedule three same-day notifications for undated reminders
+- Create Google Calendar events for linked users
+
+## Main endpoints
+
+- `POST /ingest`
+  - body: `{ "user_id": "123", "text": "go to dentist on friday at 16:00", "timezone": "Europe/Belgrade", "create_calendar_event": true }`
+- `POST /telegram/webhook/{secret}`
+- `GET /google/oauth/start/{user_id}`
+- `GET /google/oauth/callback`
+- `GET /health`
+
+## Expected reminder behavior
+
+- If text contains a concrete date and time, the service stores a due time and schedules a notification one hour earlier.
+- If text has no explicit time, the service stores a same-day reminder and schedules three notifications across the day.
+
+## Authentication
+
+- Telegram webhook secret is path-based.
+- Google Calendar uses OAuth 2.0.
+
+## Recommended tool contract
+
+If you are an external client, send reminder requests to `POST /ingest` and let the service decide whether to create reminder notifications, a Calendar event, or both.
